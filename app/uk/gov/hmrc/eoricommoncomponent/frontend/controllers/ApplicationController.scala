@@ -48,9 +48,6 @@ class ApplicationController @Inject() (
           case Right(AutoEnrolment) =>
             Redirect(routes.HasExistingEoriController.displayPage(service))
           case Right(LongJourney) =>
-            println(
-              s"\n\n===================================== THE SERVICE IS: $service ============================\n\n"
-            )
             val headingAndTitleMessage = s"ecc.subscription.information.titleAndHeading.${service.code}"
             Ok(viewStartSubscribe(service, headingAndTitleMessage, service.code))
           case Left(EnrolmentExistsUser) =>
