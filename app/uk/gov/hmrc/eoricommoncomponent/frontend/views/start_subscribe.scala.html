@@ -104,6 +104,32 @@
                 <li>@messages("ecc.subscription.information.section.approval.list.hours.ESC")</li>
                 <li>@messages("ecc.subscription.information.section.approval.list.days.ESC")</li>
             </ul>
+        } else if (Set("gagmr", "ndrc", "route1", "ivd", "atar", "ars", "ctc", "gbss").contains(serviceCode)) {
+            <p class="govuk-body">@messages("ecc.subscription.information.only.once.para1")</p>
+            <p class="govuk-body"> @dynamicContent </p>
+
+            <h2 class="govuk-heading-m" id="what-you-will-need">@messages("ecc.subscription.information.para1.heading")</h2>
+
+            <p class="govuk-body">@messages("ecc.subscription.information.para1.para1")</p>
+
+            <ul class="govuk-list govuk-list--bullet ">
+                <li>@messages("ecc.subscription.information.para1.bullet.one")</li>
+                <li>@messages("ecc.subscription.information.para1.bullet.two")</li>
+                <li>@messages("ecc.subscription.information.para1.bullet.three")</li>
+                <li>@messages("ecc.subscription.information.para1.bullet.four")</li>
+                <li>@messages("ecc.subscription.information.para1.bullet.five")</li>
+            </ul>
+
+            <p class="govuk-body">@messages("ecc.subscription.information.para1.para2")</p>
+
+            <h2 class="govuk-heading-m" id="when-you-can-use-your-subscription">@messages("ecc.subscription.information.when.use.heading")</h2>
+
+            <p class="govuk-body">@messages("ecc.subscription.information.when.use.para1")</p>
+
+            <ul class="govuk-list govuk-list--bullet ">
+                <li>@messages("ecc.subscription.information.when.use.bullet.one")</li>
+                <li>@messages("ecc.subscription.information.when.use.bullet.two")</li>
+            </ul>
         } else {
             <p class="govuk-body">@messages("ecc.subscription.information.only.once.para1")</p>
             <p class="govuk-body"> @dynamicContent </p>

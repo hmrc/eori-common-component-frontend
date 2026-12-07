@@ -113,6 +113,18 @@ cds.registration.you-already-have-eori.para1=Rydym wedi canfod bod gennych EORI 
 ecc.subscription.information.heading=Mae’n rhaid i chi danysgrifio i ddefnyddio’r gwasanaeth {0}
 ecc.subscription.information.para1.heading=Yr hyn y bydd ei angen arnoch
 ecc.subscription.information.para1=Er mwyn eich tanysgrifio i’r gwasanaeth ar gyfer {0}, mae angen gwybodaeth arnom oddi wrthych. Sicrhewch fod gennych yr holl fanylion cywir cyn i chi ddechrau, fel arall mae’n bosibl y caiff eich cais ei oedi.
+ecc.subscription.information.para1.para1=Mae’n rhaid i chi roi’r canlynol i ni:
+ecc.subscription.information.para1.bullet.one=eich cyfeiriad a’ch enw cofrestredig
+ecc.subscription.information.para1.bullet.two=eich rhif EORI sy’n dechrau gyda GB
+ecc.subscription.information.para1.bullet.three=cyfeiriad e-bost y gallwn ei ddefnyddio i gysylltu â chi
+ecc.subscription.information.para1.bullet.four=eich Cyfeirnod Unigryw y Trethdalwr (UTR), os ydych chi neu’ch sefydliad wedi cofrestru ar gyfer Hunanasesiad neu Dreth Gorfforaeth
+ecc.subscription.information.para1.bullet.five=eich rhif Yswiriant Gwladol, os ydych yn unigolyn neu’n unig fasnachwr
+ecc.subscription.information.para1.para2=Os nad oes gennych rif EORI, gallwch wneud cais am danysgrifiad a rhif EORI.
+
+ecc.subscription.information.when.use.heading=Pryd allwch ddefnyddio’ch tanysgrifiad
+ecc.subscription.information.when.use.para1=If we approve your application, the subscription will be ready to use within either:
+ecc.subscription.information.when.use.bullet.one=2 awr
+ecc.subscription.information.when.use.bullet.two=5 diwrnod gwaith, os bydd angen i ni wneud rhagor o wiriadau
 
 ecc.subscription.information.para2.heading=Rhif EORI sy’n dechrau gyda GB
 ecc.subscription.information.para2=Os nad oes gennych un, gallwch {0}
