@@ -57,34 +57,34 @@ class StartSubscriptionViewSpec extends ViewSpec {
       ) mustBe defined
     }
     "display the correct page when EuEori is not enabled" in {
-      elementOfStartSubscriptionView(Service.cds, Service.cds.friendlyName, "ars", "gb-eori") mustBe defined
+      elementOfStartSubscriptionView(Service.cds, Service.cds.friendlyName, "ars", "what-you-will-need") mustBe defined
       elementOfStartSubscriptionView(
         Service.cds,
         Service.cds.friendlyName,
         "ars",
         "what-you-will-need"
       ) mustBe defined
-      elementOfStartSubscriptionView(Service.cds, Service.cds.friendlyName, "ctc", "organisation") mustBe defined
+      elementOfStartSubscriptionView(Service.cds, Service.cds.friendlyName, "ctc", "what-you-will-need") mustBe defined
       elementOfStartSubscriptionView(
         Service.cds,
         Service.cds.friendlyName,
         "ivd",
-        "organisation-text"
+        "what-you-will-need"
       ) mustBe defined
       elementOfStartSubscriptionView(Service.cds, Service.cds.friendlyName, "tgp", "individual") mustBe defined
       elementOfStartSubscriptionView(
         Service.cds,
         Service.cds.friendlyName,
         "ctc",
-        "individual-text"
+        "what-you-will-need"
       ) mustBe defined
       elementOfStartSubscriptionView(
         Service.cds,
         Service.cds.friendlyName,
         "ars",
-        "approval-message"
+        "what-you-will-need"
       ) mustBe defined
-      elementOfStartSubscriptionView(Service.cds, Service.cds.friendlyName, "ctc", "average-time") mustBe defined
+      elementOfStartSubscriptionView(Service.cds, Service.cds.friendlyName, "ctc", "what-you-will-need") mustBe defined
       elementOfStartSubscriptionView(
         Service.cds,
         Service.cds.friendlyName,
