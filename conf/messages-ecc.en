@@ -119,7 +119,7 @@ ecc.subscription.information.para1.bullet.one=your registered name and address
 ecc.subscription.information.para1.bullet.two=your EORI number starting with GB
 ecc.subscription.information.para1.bullet.three=an email address we can use to contact you
 ecc.subscription.information.para1.bullet.four=your Unique Taxpayer Reference (UTR), if you or your organisation are registered for Self Assessment or Corporation Tax
-ecc.subscription.information.para1.bullet.five=your National Insurance Number, if you apply as a sole trader or individual
+ecc.subscription.information.para1.bullet.five=your National Insurance number, if you apply as a sole trader or individual
 ecc.subscription.information.para1.para2=If you do not have an EORI number, you can apply for both a subscription and an EORI number.
 
 ecc.subscription.information.when.use.heading=When you can use your subscription
@@ -191,9 +191,9 @@ ecc.subscription.information.only.once.para1.ctc = Once you have subscribed you 
 ecc.subscription.information.only.once.para1.gbss = Once you have subscribed you can make entry summary declarations.
 ecc.subscription.information.only.once.para1.ars = Once you have subscribed you can apply for an: <ul class="govuk-body"><li>Advance Tariff Ruling</li><li>Advance Valuation Ruling</li></ul>
 ecc.subscription.information.only.once.para1.tgp = Once you have subscribed you can: <ul class="govuk-body"><li>view a list of previous goods movements if you are already a UKIMS trader who has moved goods to Northern Ireland before</li><li>add new records to your Trader Goods Profile (TGP)</li><li>ask HMRC for advice on a commodity code and goods description</li><li>check what category your goods are and if they are eligible for Internal Market Movement Information (IMMI)</li></ul>
-ecc.subscription.information.only.once.para1.route1 =Once you have subscribed you can: <ul class="govuk-body"><li>apply for repayment of import duty and VAT (CHIEF)</li><li>send documents for a customs check for declarations made in CHIEF</li><li>tell HMRC about an underpayment of Customs Duty or import VAT</li></ul>
-ecc.subscription.information.only.once.para1.ivd =Once you have subscribed you can: <ul class="govuk-body"><li>apply for repayment of import duty and VAT (CHIEF)</li><li>send documents for a customs check for declarations made in CHIEF</li><li>tell HMRC about an underpayment of Customs Duty or import VAT</li></ul>
-ecc.subscription.information.only.once.para1.ndrc =Once you have subscribed you can: <ul class="govuk-body"><li>apply for repayment of import duty and VAT (CHIEF)</li><li>send documents for a customs check for declarations made in CHIEF</li><li>tell HMRC about an underpayment of Customs Duty or import VAT</li></ul>
+ecc.subscription.information.only.once.para1.route1 =Once you have subscribed you can: <ul class="govuk-body"><li>apply for repayment of import duty and VAT declared through Customs Handling of Import and Export Freight (CHIEF)</li><li>send documents for a customs check for declarations made in CHIEF</li><li>tell HMRC about an underpayment of Customs Duty or import VAT</li></ul>
+ecc.subscription.information.only.once.para1.ivd =Once you have subscribed you can: <ul class="govuk-body"><li>apply for repayment of import duty and VAT declared through Customs Handling of Import and Export Freight (CHIEF)</li><li>send documents for a customs check for declarations made in CHIEF</li><li>tell HMRC about an underpayment of Customs Duty or import VAT</li></ul>
+ecc.subscription.information.only.once.para1.ndrc =Once you have subscribed you can: <ul class="govuk-body"><li>apply for repayment of import duty and VAT declared through Customs Handling of Import and Export Freight (CHIEF)</li><li>send documents for a customs check for declarations made in CHIEF</li><li>tell HMRC about an underpayment of Customs Duty or import VAT</li></ul>
 
 cds.navigation.subscribe=Subscribe
 
