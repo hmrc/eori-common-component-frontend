@@ -128,7 +128,7 @@ ecc.subscription.information.when.use.bullet.one=2 hours
 ecc.subscription.information.when.use.bullet.two=5 working days, if we need to make more checks
 
 ecc.subscription.information.para2.heading=An EORI number starting with GB
-ecc.subscription.information.para2=If you do not have one you can {0}
+ecc.subscription.information.para2=If you do not have an EORI number, you can {0}
 ecc.subscription.information.para2.CDS=You need to tell us:
 ecc.subscription.information.para2.link=apply for both a subscription and an EORI number
 
