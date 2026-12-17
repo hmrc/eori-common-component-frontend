@@ -3,15 +3,14 @@ import sbt.*
 object AppDependencies {
   import play.core.PlayVersion
 
-  val mongoDbVersion   = "2.14.0"
-  val bootstrapVersion = "10.8.0"
+  val mongoDbVersion   = "2.15.0"
+  val bootstrapVersion = "10.10.0"
 
   val compileDependencies: Seq[ModuleID] = Seq(
-    "org.typelevel"     %% "cats-core"                             % "2.13.0",
     "uk.gov.hmrc"       %% "play-conditional-form-mapping-play-30" % "3.5.0",
     "uk.gov.hmrc"       %% "bootstrap-frontend-play-30"            % bootstrapVersion,
     "uk.gov.hmrc.mongo" %% "hmrc-mongo-play-30"                    % mongoDbVersion,
-    "uk.gov.hmrc"       %% "play-frontend-hmrc-play-30"            % "13.13.0",
+    "uk.gov.hmrc"       %% "play-frontend-hmrc-play-30"            % "13.19.0",
     "uk.gov.hmrc"       %% "internal-auth-client-play-30"          % "4.4.0"
   )
 
@@ -25,7 +24,6 @@ object AppDependencies {
     "org.jsoup"               % "jsoup"                   % "1.22.1"            % "test,it",
     "us.codecraft"            % "xsoup"                   % "0.3.7"             % "test,it",
     "org.mockito"             % "mockito-core"            % "5.21.0"            % "test,it",
-    "org.scalatestplus"      %% "mockito-4-6"             % "3.2.15.0"          % "test, it",
     "uk.gov.hmrc.mongo"      %% "hmrc-mongo-test-play-30" % mongoDbVersion      % "test, it"
   )
 
