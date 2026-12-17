@@ -24,7 +24,6 @@ object AppDependencies {
     "org.jsoup"               % "jsoup"                   % "1.22.1"            % "test,it",
     "us.codecraft"            % "xsoup"                   % "0.3.7"             % "test,it",
     "org.mockito"             % "mockito-core"            % "5.21.0"            % "test,it",
-    "org.scalatestplus"      %% "mockito-4-6"             % "3.2.15.0"          % "test, it",
     "uk.gov.hmrc.mongo"      %% "hmrc-mongo-test-play-30" % mongoDbVersion      % "test, it"
   )
 
