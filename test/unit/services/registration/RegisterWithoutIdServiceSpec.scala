@@ -17,6 +17,7 @@
 package unit.services.registration
 
 import base.UnitSpec
+import org.mockito.ArgumentCaptor
 import org.mockito.ArgumentMatchers.{any, eq => meq}
 import org.mockito.Mockito._
 import org.scalatest.BeforeAndAfterEach
@@ -121,6 +122,67 @@ class RegisterWithoutIdServiceSpec extends UnitSpec with MockitoSugar with Befor
       verify(mockSessionCache).saveRegistrationDetailsWithoutId(any(), any(), any())(meq(hc), meq(request))
     }
 
+    "split an organisation address line longer than 35 characters" in {
+      val contact = ContactDetailsModel(
+        fullName = "Contact",
+        emailAddress = "a@b.com",
+        telephone = Some("111"),
+        fax = None,
+        useAddressFromRegistrationDetails = true,
+        street = None,
+        city = None,
+        postcode = None,
+        countryCode = None
+      )
+      val euAddress = EuEoriRegisteredAddressModel(
+        lineOne = "123456789012345678901234567890123456",
+        lineThree = "L3",
+        postcode = Some("12345"),
+        country = "FR"
+      )
+      val subDetails = SubscriptionDetails(
+        contactDetails = Some(contact),
+        euEoriRegisteredAddress = Some(euAddress),
+        nameOrganisationDetails = Some(NameOrganisationMatchModel("OrgName"))
+      )
+
+      val requestCommon = RequestCommon(acknowledgementReference = "ack", regime = "CDS", receiptDate = processingDate)
+      when(mockReqCommonGen.generate()).thenReturn(requestCommon)
+
+      val rwResponse = RegisterWithoutIDResponse(
+        responseCommon,
+        Some(RegisterWithoutIdResponseDetail(SAFEID = "safe123", ARN = Some("A1")))
+      )
+      when(mockConnector.register(any[RegisterWithoutIDRequest])(meq(hc))).thenReturn(Future.successful(rwResponse))
+
+      val registrationDetails = RegistrationDetailsOrganisation(
+        customsId = None,
+        sapNumber = TaxPayerId(""),
+        safeId = SafeId("safe123"),
+        name = "OrgName",
+        address = Address("L1", None, Some("L3"), None, Some("12345"), "FR"),
+        dateOfEstablishment = None,
+        etmpOrganisationType = None
+      )
+      when(mockDetailsCreator.registrationDetails(meq(rwResponse), meq("OrgName"), any())).thenReturn(
+        registrationDetails
+      )
+      when(mockSessionCache.saveRegistrationDetailsWithoutId(any(), any(), any())(meq(hc), meq(request))).thenReturn(
+        Future.successful(true)
+      )
+
+      val loggedInUser =
+        LoggedInUserWithEnrolments(None, None, Enrolments(Set.empty[Enrolment]), None, Some("groupId"), "cred")
+
+      await(service.registerOrganisation(subDetails, loggedInUser, None))
+
+      val requestCaptor = ArgumentCaptor.forClass(classOf[RegisterWithoutIDRequest])
+      verify(mockConnector).register(requestCaptor.capture())(meq(hc))
+      val address = requestCaptor.getValue.requestDetail.address
+      address.addressLine1 shouldBe "12345678901234567890123456789012345"
+      address.addressLine2 shouldBe Some("6")
+    }
+
     "fail with DataUnavailableException when subscription details missing" in {
       val subDetails = SubscriptionDetails()
       val loggedInUser =
@@ -190,6 +252,70 @@ class RegisterWithoutIdServiceSpec extends UnitSpec with MockitoSugar with Befor
       result shouldBe rwResponse
       verify(mockConnector).register(any[RegisterWithoutIDRequest])(meq(hc))
       verify(mockSessionCache).saveRegistrationDetailsWithoutId(any(), any(), any())(meq(hc), meq(request))
+    }
+
+    "split an individual address line longer than 35 characters" in {
+      val names = NameModel(givenName = "Given", familyName = "Family")
+      val contact = ContactDetailsModel(
+        fullName = "Contact",
+        emailAddress = "a@b.com",
+        telephone = Some("111"),
+        fax = None,
+        useAddressFromRegistrationDetails = true,
+        street = None,
+        city = None,
+        postcode = None,
+        countryCode = None
+      )
+      val euAddress = EuEoriRegisteredAddressModel(
+        lineOne = "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKL",
+        lineThree = "L3",
+        postcode = Some("12345"),
+        country = "FR"
+      )
+      val subDetails = SubscriptionDetails(
+        euNameDetails = Some(names),
+        dateEstablished = Some(LocalDate.parse("1990-01-01")),
+        contactDetails = Some(contact),
+        euEoriRegisteredAddress = Some(euAddress)
+      )
+
+      val requestCommon = RequestCommon(acknowledgementReference = "ack", regime = "CDS", receiptDate = processingDate)
+      when(mockReqCommonGen.generate()).thenReturn(requestCommon)
+
+      val rwResponse = RegisterWithoutIDResponse(
+        responseCommon,
+        Some(RegisterWithoutIdResponseDetail(SAFEID = "safe123", ARN = None))
+      )
+      when(mockConnector.register(any[RegisterWithoutIDRequest])(meq(hc))).thenReturn(Future.successful(rwResponse))
+
+      val registrationDetails = RegistrationDetailsIndividual(
+        customsId = None,
+        sapNumber = TaxPayerId(""),
+        safeId = SafeId("safe123"),
+        name = "Given Family",
+        address = Address("L1", None, Some("L3"), None, Some("12345"), "FR"),
+        dateOfBirth = LocalDate.parse("1990-01-01")
+      )
+      val individualNameAndDateOfBirth =
+        IndividualNameAndDateOfBirth("Given", None, "Family", LocalDate.parse("1990-01-01"))
+      when(
+        mockDetailsCreator.registrationDetails(meq(rwResponse), meq(individualNameAndDateOfBirth), any())
+      ).thenReturn(registrationDetails)
+      when(mockSessionCache.saveRegistrationDetailsWithoutId(any(), any(), any())(meq(hc), meq(request))).thenReturn(
+        Future.successful(true)
+      )
+
+      val loggedInUser =
+        LoggedInUserWithEnrolments(None, None, Enrolments(Set.empty[Enrolment]), None, Some("groupId"), "cred")
+
+      await(service.registerIndividual(subDetails, loggedInUser, None))
+
+      val requestCaptor = ArgumentCaptor.forClass(classOf[RegisterWithoutIDRequest])
+      verify(mockConnector).register(requestCaptor.capture())(meq(hc))
+      val address = requestCaptor.getValue.requestDetail.address
+      address.addressLine1 shouldBe "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHI"
+      address.addressLine2 shouldBe Some("JKL")
     }
 
     "fail with DataUnavailableException when subscription details missing" in {
