@@ -58,7 +58,7 @@ class RegisterWithoutIdService @Inject() (
         )
         reqDetails = RegisterWithoutIdReqDetails.organisation(
           organisation = OrganisationName(orgName),
-          address = address,
+          address = splitAddressLine1(address),
           contactDetail = contactDetail
         )
         requestWithoutId = RegisterWithoutIDRequest(requestCommonGenerator.generate(), reqDetails)
@@ -107,7 +107,7 @@ class RegisterWithoutIdService @Inject() (
         )
         reqDetails = RegisterWithoutIdReqDetails.individual(
           individual = individual,
-          address = address,
+          address = splitAddressLine1(address),
           contactDetail = contactDetail
         )
         requestWithoutId = RegisterWithoutIDRequest(requestCommonGenerator.generate(), reqDetails)
@@ -155,5 +155,12 @@ class RegisterWithoutIdService @Inject() (
       addr.postalCode,
       addr.countryCode
     )
+
+  private def splitAddressLine1(addr: Address): Address =
+    if (addr.addressLine1.length <= 35) addr
+    else {
+      val (addressLine1, remainder) = addr.addressLine1.splitAt(35)
+      addr.copy(addressLine1 = addressLine1, addressLine2 = Some(remainder.take(35)))
+    }
 
 }
